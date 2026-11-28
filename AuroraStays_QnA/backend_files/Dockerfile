@@ -14,6 +14,13 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 ENV HF_HOME=/app/huggingface
 
+ARG OPENAI_API_KEY
+ARG OPENAI_API_BASE
+
+ENV OPENAI_API_KEY=$OPENAI_API_KEY
+ENV OPENAI_BASE_URL=$OPENAI_API_BASE
+ENV OPENAI_API_BASE=$OPENAI_API_BASE
+
 # Download the model at build time
 RUN python -c "\
 from langchain_huggingface import HuggingFaceEmbeddings; \
